@@ -249,6 +249,8 @@ media/branches.svg：正常（格式校验通过 → 算到场率、新人、回
 | t3 排期 vs dateutil.rrule | 7/7 一致 | trials/t3_py.json |
 | t3 OpenActive 校验器 | 首次每条 7 项 failure → 修正后 0 | trials/t3_openactive_first.json → t3_openactive.json |
 | t5 页面与工具（本地，Chromium） | 25/25 通过 | trials/t5_result.json |
+| t5 页面与工具（线上地址） | 25/25 通过 | trials/t5_live_result.json |
+| curl -I 线上文件 | 52/53 返回 200 | trials/head_check.txt |
 | 需求库核验 | 原文核对 5 条 · 对话未核验 28 条 · 名称不符 1 条 | data/demand.json（核验时间 2026-12-17 15:30（上海时间）） |
 
 ## 需要你本人确认
