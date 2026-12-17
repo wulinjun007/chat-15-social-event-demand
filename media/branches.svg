@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="一场活动记录的三条路：正常、超时、人工退回三条路">
+<rect width="900" height="420" fill="#fbfaf3"/>
+<path d="M0 40 C180 16 315 66 495 40 S765 20 900 46" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 100 C180 76 315 126 495 100 S765 80 900 106" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 160 C180 136 315 186 495 160 S765 140 900 166" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 220 C180 196 315 246 495 220 S765 200 900 226" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 280 C180 256 315 306 495 280 S765 260 900 286" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 340 C180 316 315 366 495 340 S765 320 900 346" fill="none" stroke="#9a5530" stroke-opacity=".18"/>
+<rect x="6" y="6" width="888" height="408" fill="none" stroke="#1d1f1a" stroke-width="1"/><rect x="11" y="11" width="878" height="398" fill="none" stroke="#1d1f1a" stroke-width="1"/>
+<text x="30" y="60" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#1d1f1a">一场活动记录的三条路</text>
+<rect x="300" y="78" width="300" height="40" fill="#1d1f1a"/><text x="450" y="104" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#fbfaf3">主理人提交一场到场记录</text>
+<path d="M450 118 V138 H155 V158" fill="none" stroke="#1d1f1a" stroke-width="2"/>
+<rect x="30" y="158" width="250" height="36" fill="#245f8c"/><text x="155" y="182" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#fff">正常</text>
+<rect x="30" y="208" width="250" height="54" fill="none" stroke="#245f8c" stroke-width="1.5"/>
+<text x="42" y="230" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">格式校验通过</text>
+<line x1="155" y1="262" x2="155" y2="274" stroke="#245f8c" stroke-width="2"/>
+<rect x="30" y="274" width="250" height="54" fill="none" stroke="#245f8c" stroke-width="1.5"/>
+<text x="42" y="296" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">算到场率、新人、回头</text>
+<line x1="155" y1="328" x2="155" y2="340" stroke="#245f8c" stroke-width="2"/>
+<rect x="30" y="340" width="250" height="54" fill="none" stroke="#245f8c" stroke-width="1.5"/>
+<text x="42" y="362" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">更新留存曲线和常客名单</text>
+<path d="M450 118 V138 H445 V158" fill="none" stroke="#1d1f1a" stroke-width="2"/>
+<rect x="320" y="158" width="250" height="36" fill="#7a5b12"/><text x="445" y="182" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#fff">超时</text>
+<rect x="320" y="208" width="250" height="54" fill="none" stroke="#7a5b12" stroke-width="1.5"/>
+<text x="332" y="230" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">活动后 7 天仍没录入（建议值）</text>
+<line x1="445" y1="262" x2="445" y2="274" stroke="#7a5b12" stroke-width="2"/>
+<rect x="320" y="274" width="250" height="54" fill="none" stroke="#7a5b12" stroke-width="1.5"/>
+<text x="332" y="296" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">该场标「缺记录」，不计入留存</text>
+<line x1="445" y1="328" x2="445" y2="340" stroke="#7a5b12" stroke-width="2"/>
+<rect x="320" y="340" width="250" height="54" fill="none" stroke="#7a5b12" stroke-width="1.5"/>
+<text x="332" y="362" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">提醒主理人补录；补录后重新计算</text>
+<path d="M450 118 V138 H735 V158" fill="none" stroke="#1d1f1a" stroke-width="2"/>
+<rect x="610" y="158" width="250" height="36" fill="#9a5530"/><text x="735" y="182" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="#fff">人工退回</text>
+<rect x="610" y="208" width="250" height="54" fill="none" stroke="#9a5530" stroke-width="1.5"/>
+<text x="622" y="230" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">发现手机号、重复日期或代号冲突</text>
+<line x1="735" y1="262" x2="735" y2="274" stroke="#9a5530" stroke-width="2"/>
+<rect x="610" y="274" width="250" height="54" fill="none" stroke="#9a5530" stroke-width="1.5"/>
+<text x="622" y="296" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">退回给主理人改</text>
+<line x1="735" y1="328" x2="735" y2="340" stroke="#9a5530" stroke-width="2"/>
+<rect x="610" y="340" width="250" height="54" fill="none" stroke="#9a5530" stroke-width="1.5"/>
+<text x="622" y="362" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="13.5" fill="#1d1f1a">改完重新校验，原记录不覆盖</text>
+</svg>

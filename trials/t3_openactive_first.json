@@ -1,0 +1,48 @@
+{
+ "version": "3.0.4",
+ "items": [
+  {
+   "id": "https://example.org/sessions/series-1/2026-12-17",
+   "failures": [
+    "$.superEvent.url missing_required_field Required property `url` is missing from `SessionSeries`.\n\nA full example looks like this:\n\n```\n\"url\": \"https://example.c",
+    "$.superEvent.activity[0] file_not_found Activity list `\"https://openactive.io/activity-list\"` did not return a valid HTTP status. The server returned an error 0",
+    "$.superEvent.activity[0] activity_not_in_activity_list Activity `\"undefined\"` could not be found in the OpenActive activity list.",
+    "$.superEvent.organizer.id missing_required_field Required property `@id` is missing from `Organization`.",
+    "$.superEvent.location.address.streetAddress missing_required_field Required property `streetAddress` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"streetAddress\"",
+    "$.superEvent.location.address.addressRegion missing_required_field Required property `addressRegion` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"addressRegion\"",
+    "$.superEvent.location.address.postalCode missing_required_field Required property `postalCode` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"postalCode\": \"EC2"
+   ],
+   "warnings": 20,
+   "suggestions": 6
+  },
+  {
+   "id": "https://example.org/sessions/series-1/2026-12-24",
+   "failures": [
+    "$.superEvent.url missing_required_field Required property `url` is missing from `SessionSeries`.\n\nA full example looks like this:\n\n```\n\"url\": \"https://example.c",
+    "$.superEvent.activity[0] file_not_found Activity list `\"https://openactive.io/activity-list\"` did not return a valid HTTP status. The server returned an error 0",
+    "$.superEvent.activity[0] activity_not_in_activity_list Activity `\"undefined\"` could not be found in the OpenActive activity list.",
+    "$.superEvent.organizer.id missing_required_field Required property `@id` is missing from `Organization`.",
+    "$.superEvent.location.address.streetAddress missing_required_field Required property `streetAddress` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"streetAddress\"",
+    "$.superEvent.location.address.addressRegion missing_required_field Required property `addressRegion` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"addressRegion\"",
+    "$.superEvent.location.address.postalCode missing_required_field Required property `postalCode` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"postalCode\": \"EC2"
+   ],
+   "warnings": 20,
+   "suggestions": 6
+  },
+  {
+   "id": "https://example.org/sessions/series-1/2026-12-31",
+   "failures": [
+    "$.superEvent.url missing_required_field Required property `url` is missing from `SessionSeries`.\n\nA full example looks like this:\n\n```\n\"url\": \"https://example.c",
+    "$.superEvent.activity[0] file_not_found Activity list `\"https://openactive.io/activity-list\"` did not return a valid HTTP status. The server returned an error 0",
+    "$.superEvent.activity[0] activity_not_in_activity_list Activity `\"undefined\"` could not be found in the OpenActive activity list.",
+    "$.superEvent.organizer.id missing_required_field Required property `@id` is missing from `Organization`.",
+    "$.superEvent.location.address.streetAddress missing_required_field Required property `streetAddress` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"streetAddress\"",
+    "$.superEvent.location.address.addressRegion missing_required_field Required property `addressRegion` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"addressRegion\"",
+    "$.superEvent.location.address.postalCode missing_required_field Required property `postalCode` is missing from `PostalAddress`.\n\nA full example looks like this:\n\n```\n\"postalCode\": \"EC2"
+   ],
+   "warnings": 20,
+   "suggestions": 6
+  }
+ ],
+ "failureTotal": 21
+}

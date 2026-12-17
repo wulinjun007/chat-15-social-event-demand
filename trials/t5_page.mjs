@@ -1,0 +1,60 @@
+// t5：页面与复参簿检查。node t5_page.mjs <baseUrl> <out.json> [shotDir]
+import { chromium } from "playwright-core"; import fs from "node:fs";
+const base = process.argv[2] || "http://127.0.0.1:47115/"; const outF = process.argv[3] || "t5_result.json"; const shots = process.argv[4];
+const browser = await chromium.launch({ executablePath: process.env.HOME + "/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome" });
+const checks = []; const ok = (name, cond, detail) => checks.push({ name, ok: !!cond, detail: detail === undefined ? "" : String(detail) });
+const host = new URL(base).host;
+async function open(w, h) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, acceptDownloads: true, locale: "zh-CN", timezoneId: "Asia/Shanghai" }); const p = await ctx.newPage();
+  const errs = [], ext = [], bad = [];
+  p.on("pageerror", e => errs.push(e.message)); p.on("request", q => { const u = new URL(q.url()); if (!["data:", "blob:"].includes(u.protocol) && u.host !== host) ext.push(q.url()); });
+  p.on("response", r => { if (r.status() >= 400 && !r.url().endsWith("favicon.ico")) bad.push(r.status() + " " + r.url()); });
+  await p.goto(base, { waitUntil: "networkidle" }); await p.waitForFunction(() => document.querySelectorAll("#lib-body tr").length > 0);
+  return { ctx, p, errs, ext, bad };
+}
+async function down(p, sel) { const [d] = await Promise.all([p.waitForEvent("download"), p.click(sel)]); return { name: d.suggestedFilename(), text: fs.readFileSync(await d.path(), "utf8") }; }
+const A = await open(1280, 900); const p = A.p;
+const n0 = (await p.$$("#lib-body tr")).length; ok("需求库显示 34 条", n0 === 34, n0);
+await p.selectOption("#f-ver", "原文核对"); const nv = (await p.$$("#lib-body tr")).length; ok("筛选「原文核对」剩 5 条且都有出处链接", nv === 5 && (await p.$$("#lib-body tr a")).length === 5, nv);
+await p.selectOption("#f-ver", ""); await p.fill("#f-q", "周频"); const nq = (await p.$$("#lib-body tr")).length; ok("搜索「周频」能筛出条目", nq > 0 && nq < 34, nq); await p.fill("#f-q", "");
+await p.click("#b-demo"); await p.waitForSelector(".tiles");
+const tiles = await p.$$eval(".tile", t => t.map(x => x.querySelector("b").textContent + "|" + x.querySelector("span").textContent));
+ok("载入构造示例：10 场、29 人、78 人次", tiles.includes("10|场次") && tiles.includes("29|不同的人") && tiles.includes("78|总人次"), tiles.slice(0, 4).join(" "));
+const km3 = await p.textContent(".kmtxt"); await p.selectOption("#lapse", "2"); const km2 = await p.textContent(".kmtxt");
+ok("改成连续缺席 2 场，留存曲线随之变化", km3 !== km2 && /第 1 场/.test(km2), km2.slice(0, 40));
+ok("曲线 SVG 已画出", (await p.$$(".km svg path.kmline")).length === 1);
+const csv = await down(p, "#b-csv"); ok("导出 CSV：表头 + 10 行", csv.text.replace(/^\ufeff/, "").trim().split("\n").length === 11, csv.name);
+await p.reload({ waitUntil: "networkidle" }); await p.waitForSelector(".tiles"); ok("刷新后记录仍在（只存本机）", (await p.inputValue("#log")).includes("2026-12-10"));
+await p.fill("#log", "2026-12-01, 5, A 13912345678\n2026-12-08, 4, A B"); await p.click("#b-run");
+const msg = await p.textContent("#msgs"); ok("贴入手机号会打码并提示", /打码/.test(msg) && !(await p.textContent("#out")).includes("13912345678"), msg.slice(0, 40));
+ok("场次少于 6 时提示样本少", /至少记 6 场/.test(msg));
+await p.click("#b-clear"); ok("清空后回到空状态", (await p.textContent("#out")).includes("已清空") && (await p.inputValue("#log")) === "");
+await p.click("#tab-b"); ok("切到排期页", await p.isVisible("#pane-b") && !(await p.isVisible("#pane-a")));
+await p.fill("#s-start", "2026-12-17"); await p.fill("#s-count", "4"); await p.click("#b-plan");
+let ds = await p.$$eval(".dates li", l => l.map(x => x.textContent)); ok("每周六从 12-17 起排 4 场，第一场 12 月 19 日", ds.length === 4 && /^12月19周六/.test(ds[0]), ds.join(","));
+const j1 = await down(p, "#b-json"); const oa = JSON.parse(j1.text);
+ok("城市散步导出 OpenActive ScheduledSession × 4", j1.name === "openactive-sessions.json" && oa.length === 4 && oa[0]["@type"] === "ScheduledSession", j1.name);
+const ics = await down(p, "#b-ics"); ok(".ics 含 4 个 VEVENT", (ics.text.match(/BEGIN:VEVENT/g) || []).length === 4);
+await p.selectOption("#s-act", "board"); await p.selectOption("#s-type", "monthly"); await p.selectOption("#s-nth", "3"); await p.selectOption("#s-mday", "6"); await p.fill("#s-start", "2026-12-01"); await p.click("#b-plan");
+ds = await p.$$eval(".dates li", l => l.map(x => x.textContent)); ok("每月第三个周六：12-19、1-16、2-20、3-20", ds.slice(0, 4).join(",") === "12月19周六,1月16周六,2月20周六,3月20周六", ds.slice(0, 4).join(","));
+const j2 = await down(p, "#b-json"); ok("桌游导出 schema.org EventSeries", JSON.parse(j2.text)["@type"] === "EventSeries", j2.name);
+await p.click("#tab-a");
+const secs = await p.$$eval("main > section", s => s.map(x => x.id)); ok("验证只在最后一节 #verify", secs[secs.length - 1] === "verify" && secs.filter(x => x === "verify").length === 1, secs.join(","));
+const body = await p.textContent("body"); ok("页面标注「AI 生成」和「来源：用户 Grok 对话，未独立核验」", (body.match(/AI 生成/g) || []).length >= 2 && body.includes("来源：用户 Grok 对话，未独立核验"));
+if (shots) { fs.mkdirSync(shots, { recursive: true }); await p.click("#b-demo"); await p.waitForSelector(".tiles"); await p.screenshot({ path: shots + "/01-top.png" }); await p.locator("#tool").screenshot({ path: shots + "/02-tool.png" }); await p.locator("#s03").screenshot({ path: shots + "/03-repos.png" }); }
+await p.evaluate(() => { document.querySelectorAll("img").forEach(i => i.loading = "eager"); window.scrollTo(0, document.body.scrollHeight); }); await p.waitForTimeout(1500);
+const badImg = await p.$$eval("img", els => els.filter(e => !e.complete || e.naturalWidth === 0).map(e => e.getAttribute("src")));
+ok("全部图片加载成功", badImg.length === 0, (await p.$$("img")).length + " 张" + (badImg.length ? "，失败：" + badImg.join(",") : ""));
+await p.addScriptTag({ path: new URL("./node_modules/axe-core/axe.min.js", import.meta.url).pathname });
+const ax = await p.evaluate(async () => { const r = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } }); return { v: r.violations.map(v => v.id + "(" + v.nodes.length + ")"), d: r.violations.flatMap(v => v.nodes.slice(0, 3).map(n => n.target.join(" ") + " " + (n.any[0]?.message || "").slice(0, 90))), passes: r.passes.length }; });
+ok("axe（WCAG 2.1 AA）0 项违规", ax.v.length === 0, ax.v.length ? ax.v.join(",") + " :: " + ax.d.join(" || ") : "通过 " + ax.passes + " 条规则");
+ok("没有 JS 报错", A.errs.length === 0, A.errs.join(" | "));
+ok("不请求外部资源", A.ext.length === 0, A.ext.slice(0, 3).join(" "));
+ok("没有 4xx/5xx", A.bad.length === 0, A.bad.slice(0, 3).join(" "));
+const M = await open(390, 844); const ov = await M.p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+ok("手机宽 390px 无横向溢出", ov <= 0, ov + "px");
+if (shots) await M.p.screenshot({ path: shots + "/04-mobile.png" });
+await browser.close();
+const passed = checks.filter(c => c.ok).length;
+fs.writeFileSync(outF, JSON.stringify({ base, at: new Date().toISOString(), passed, total: checks.length, checks }, null, 1));
+console.log(passed + "/" + checks.length); checks.filter(c => !c.ok).forEach(c => console.log("FAIL", c.name, c.detail));

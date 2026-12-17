@@ -1,0 +1,116 @@
+{
+ "passed": 22,
+ "total": 22,
+ "checks": [
+  {
+   "name": "构造示例解析出 10 场、0 个错误",
+   "ok": true,
+   "detail": "10 场"
+  },
+  {
+   "name": "不同的人 29 个、总人次 78",
+   "ok": true,
+   "detail": "29 / 78"
+  },
+  {
+   "name": "整体到场率 = 总人次 / 总报名",
+   "ok": true,
+   "detail": "0.473 = 78/165"
+  },
+  {
+   "name": "每场新人 + 回头 = 到场",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "第一场全是新人",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 来了 10 次、是常客",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "只来一次的人不算常客",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "KM 曲线单调不增、从 1 开始",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "最近两场才来的人按删失处理（不算流失）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "N 越小，流失事件越多",
+   "ok": true,
+   "detail": "18 ≥ 17 ≥ 16"
+  },
+  {
+   "name": "手机号、邮箱打码并计数",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "错误行给出行号，空报名数允许",
+   "ok": true,
+   "detail": "第 1 行：日期要写成 2026-11-05 这样 | 第 2 行：报名数不是数字 | 2026-12-08 出现两次，按两场分别计算"
+  },
+  {
+   "name": "同一天两场会提示",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "代号去重：同一行写两次只算一次",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "顿号、逗号分隔代号都能读",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "没有报名数的场次不进到场率",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每月第五个周六跳过没有的月份",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每周未勾选星期时不排期",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "排期最多 52 场",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "OpenActive 导出带 Walking 概念和 +08:00",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "schema.org 导出为 EventSeries + 2 个 subEvent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV 表头 + 10 行",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

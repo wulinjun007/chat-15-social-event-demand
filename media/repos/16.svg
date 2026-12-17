@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="pretalx/pretalx：46 分，源码或文档可见">
+<rect width="560" height="320" fill="#fbfaf3"/>
+<path d="M0 40 C112 16 196 66 308 40 S476 20 560 46" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 83 C112 59 196 109 308 83 S476 63 560 89" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 127 C112 103 196 153 308 127 S476 107 560 133" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 170 C112 146 196 196 308 170 S476 150 560 176" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 213 C112 189 196 239 308 213 S476 193 560 219" fill="none" stroke="#9a5530" stroke-opacity=".18"/><path d="M0 257 C112 233 196 283 308 257 S476 237 560 263" fill="none" stroke="#9a5530" stroke-opacity=".18"/>
+<rect x="6" y="6" width="548" height="308" fill="none" stroke="#1d1f1a" stroke-width="1"/><rect x="11" y="11" width="538" height="298" fill="none" stroke="#1d1f1a" stroke-width="1"/>
+<rect x="24" y="34" width="104" height="80" fill="#fbfaf3" stroke="#1d1f1a" stroke-width="2"/><text x="76" y="96" text-anchor="middle" font-family="Arial Narrow, Roboto Condensed, Helvetica Neue, Arial, sans-serif" font-size="58" font-weight="700" fill="#1d1f1a">16</text>
+<text x="150" y="56" font-family="Menlo, Consolas, Liberation Mono, monospace" font-size="12" fill="#4f5249" letter-spacing="1.5">源码或文档可见</text>
+<text x="150" y="82" font-family="Menlo, Consolas, Liberation Mono, monospace" font-size="19" font-weight="700" fill="#1d1f1a">pretalx/pretalx</text>
+<text x="150" y="104" font-family="Menlo, Consolas, Liberation Mono, monospace" font-size="12.5" fill="#4f5249">★ 966 · AGPL-3.0（附加条款） · 8f4898a · 2026-12-17</text>
+<line x1="22" y1="128" x2="538" y2="128" stroke="#1d1f1a" stroke-width="2"/>
+<rect x="22.0" y="142" width="202.4" height="16" fill="none" stroke="#1d1f1a"/>
+<rect x="22.0" y="142" width="70.8" height="16" fill="#245f8c"/>
+<text x="22.0" y="176" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" fill="#1d1f1a">适配 14/40</text>
+<rect x="228.4" y="142" width="150.8" height="16" fill="none" stroke="#1d1f1a"/>
+<rect x="228.4" y="142" width="70.4" height="16" fill="#3f6b35"/>
+<text x="228.4" y="176" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" fill="#1d1f1a">协同 14/30</text>
+<rect x="383.2" y="142" width="99.2" height="16" fill="none" stroke="#1d1f1a"/>
+<rect x="383.2" y="142" width="49.6" height="16" fill="#7a5b12"/>
+<text x="383.2" y="176" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" fill="#1d1f1a">追踪恢复 10/20</text>
+<rect x="486.4" y="142" width="47.6" height="16" fill="none" stroke="#1d1f1a"/>
+<rect x="486.4" y="142" width="38.1" height="16" fill="#4f5249"/>
+<text x="486.4" y="176" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12" fill="#1d1f1a">维护许可 8/10</text>
+<text x="538" y="214" text-anchor="end" font-family="Arial Narrow, Roboto Condensed, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#1d1f1a">46</text>
+<text x="22" y="206" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="14.5" fill="#1d1f1a">可借：征稿与日程</text>
+<text x="22" y="272" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#4f5249">AGPL-3.0 附加条款；和兴趣活动关系弱</text>
+</svg>

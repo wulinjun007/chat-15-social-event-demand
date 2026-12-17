@@ -1,0 +1,47 @@
+{
+ "version": "3.0.4",
+ "items": [
+  {
+   "id": "https://example.org/sessions/series-1/20261219",
+   "failures": [],
+   "warnings": 21,
+   "suggestions": 5
+  },
+  {
+   "id": "https://example.org/sessions/series-1/20270116",
+   "failures": [],
+   "warnings": 21,
+   "suggestions": 5
+  },
+  {
+   "id": "https://example.org/sessions/series-1/20270220",
+   "failures": [],
+   "warnings": 21,
+   "suggestions": 5
+  }
+ ],
+ "warningSample": [
+  "$.leader missing_recommended_field",
+  "$.remainingAttendeeCapacity missing_recommended_field",
+  "$.url missing_recommended_field",
+  "$.isAccessibleForFree missing_is_accessible_for_free",
+  "$.superEvent.description missing_recommended_field",
+  "$.superEvent.image missing_recommended_field",
+  "$.superEvent.ageRange missing_recommended_field",
+  "$.superEvent.genderRestriction missing_recommended_field",
+  "$.superEvent.leader missing_recommended_field",
+  "$.superEvent.level missing_recommended_field",
+  "$.superEvent.isAccessibleForFree missing_is_accessible_for_free",
+  "$.superEvent.organizer.telephone missing_recommended_field",
+  "$.superEvent.organizer.sameAs missing_recommended_field",
+  "$.superEvent.location.id missing_recommended_field",
+  "$.superEvent.location.url missing_recommended_field",
+  "$.superEvent.location.description missing_recommended_field",
+  "$.superEvent.location.image missing_recommended_field",
+  "$.superEvent.location.telephone missing_recommended_field",
+  "$.superEvent.location.openingHoursSpecification missing_recommended_field",
+  "$.superEvent.location.amenityFeature missing_recommended_field",
+  "$.superEvent.offers[0].ageRestriction missing_recommended_field"
+ ],
+ "failureTotal": 0
+}

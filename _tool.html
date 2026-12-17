@@ -1,0 +1,48 @@
+<div class="tool-tabs" role="tablist" aria-label="工具分页">
+ <button role="tab" id="tab-a" aria-selected="true" aria-controls="pane-a">复参簿</button>
+ <button role="tab" id="tab-b" aria-selected="false" aria-controls="pane-b" tabindex="-1">排期与导出</button>
+</div>
+<div id="pane-a" role="tabpanel" aria-labelledby="tab-a" class="pane">
+ <div class="cols">
+  <div class="col-in">
+   <label for="log" class="lb">每场一行：日期, 报名数, 到场代号（空格分隔）</label>
+   <textarea id="log" spellcheck="false" rows="12" placeholder="2026-11-05, 18, A B C D&#10;2026-11-12, 15, A C E"></textarea>
+   <p class="hint">只写代号，别写真名和电话。识别到手机号、邮箱会自动打码。数据只存在这台设备的浏览器里。</p>
+   <div class="row">
+    <label for="lapse">连续缺席</label>
+    <select id="lapse"><option value="2">2 场</option><option value="3" selected>3 场</option><option value="4">4 场</option></select>
+    <span class="hint-inline">算流失（建议值）</span>
+   </div>
+   <div class="row btns">
+    <button id="b-run" class="btn-main">计算</button>
+    <button id="b-demo">载入构造示例</button>
+    <button id="b-clear">清空</button>
+    <button id="b-csv" disabled>导出每场 CSV</button>
+   </div>
+   <div id="msgs" aria-live="polite"></div>
+  </div>
+  <div class="col-out" id="out" aria-live="polite">
+   <p class="empty">贴入记录后点「计算」，或先载入构造示例看看。</p>
+  </div>
+ </div>
+</div>
+<div id="pane-b" role="tabpanel" aria-labelledby="tab-b" class="pane" hidden>
+ <div class="cols">
+  <div class="col-in">
+   <div class="row"><label for="s-act">活动类别</label>
+    <select id="s-act"><option value="walk">城市散步</option><option value="board">桌游</option><option value="book">读书会</option><option value="sketch">写生</option><option value="social">兴趣交友</option></select></div>
+   <div class="row"><label for="s-name">系列名称</label><input id="s-name" value="周末城市散步"></div>
+   <div class="row"><label for="s-type">重复方式</label>
+    <select id="s-type"><option value="weekly">每周</option><option value="biweekly">隔周</option><option value="monthly">每月第 n 个</option></select></div>
+   <fieldset class="row wd" id="s-days"><legend>星期</legend></fieldset>
+   <div class="row" id="s-nth-row" hidden><label for="s-nth">第几个</label>
+    <select id="s-nth"><option value="1">第一个</option><option value="2">第二个</option><option value="3" selected>第三个</option><option value="4">第四个</option><option value="5">第五个</option><option value="-1">最后一个</option></select>
+    <label for="s-mday" class="sr">星期几</label><select id="s-mday"></select></div>
+   <div class="row"><label for="s-start">从</label><input id="s-start" type="date"><label for="s-count">共</label><input id="s-count" type="number" min="1" max="52" value="8"><span class="hint-inline">场</span></div>
+   <div class="row"><label for="s-time">开始</label><input id="s-time" type="time" value="14:00"><label for="s-end">结束</label><input id="s-end" type="time" value="17:00"></div>
+   <div class="row"><label for="s-price">每人</label><input id="s-price" type="number" min="0" step="1" value="0"><span class="hint-inline">元（0 = 免费）</span></div>
+   <div class="row btns"><button id="b-plan" class="btn-main">排出日期</button><button id="b-json" disabled>下载 JSON</button><button id="b-ics" disabled>下载 .ics</button></div>
+  </div>
+  <div class="col-out" id="plan-out" aria-live="polite"><p class="empty">选好规则后点「排出日期」。</p></div>
+ </div>
+</div>
