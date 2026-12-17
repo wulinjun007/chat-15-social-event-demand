@@ -1,0 +1,133 @@
+{
+ "base": "https://wulinjun007.github.io/chat-15-social-event-demand/",
+ "at": "2026-12-17T08:37:09.769Z",
+ "passed": 25,
+ "total": 25,
+ "checks": [
+  {
+   "name": "需求库显示 34 条",
+   "ok": true,
+   "detail": "34"
+  },
+  {
+   "name": "筛选「原文核对」剩 5 条且都有出处链接",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "搜索「周频」能筛出条目",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "载入构造示例：10 场、29 人、78 人次",
+   "ok": true,
+   "detail": "10|场次 29|不同的人 78|总人次 47%|到场 / 报名"
+  },
+  {
+   "name": "改成连续缺席 2 场，留存曲线随之变化",
+   "ok": true,
+   "detail": "第 1 场：52%；第 3 场：38%；第 4 场：33%"
+  },
+  {
+   "name": "曲线 SVG 已画出",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "导出 CSV：表头 + 10 行",
+   "ok": true,
+   "detail": "fucan-sessions.csv"
+  },
+  {
+   "name": "刷新后记录仍在（只存本机）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "贴入手机号会打码并提示",
+   "ok": true,
+   "detail": "发现 1 处像手机号或邮箱的内容，已打码。请改用代号。只有 2 场，留存曲线波动"
+  },
+  {
+   "name": "场次少于 6 时提示样本少",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "清空后回到空状态",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "切到排期页",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每周六从 12-17 起排 4 场，第一场 12 月 19 日",
+   "ok": true,
+   "detail": "12月19周六,12月26周六,1月2周六,1月9周六"
+  },
+  {
+   "name": "城市散步导出 OpenActive ScheduledSession × 4",
+   "ok": true,
+   "detail": "openactive-sessions.json"
+  },
+  {
+   "name": ".ics 含 4 个 VEVENT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每月第三个周六：12-19、1-16、2-20、3-20",
+   "ok": true,
+   "detail": "12月19周六,1月16周六,2月20周六,3月20周六"
+  },
+  {
+   "name": "桌游导出 schema.org EventSeries",
+   "ok": true,
+   "detail": "schema-event-series.json"
+  },
+  {
+   "name": "验证只在最后一节 #verify",
+   "ok": true,
+   "detail": "s01,s02,s03,s04,lib,tool,s06,s07,s08,s09,verify"
+  },
+  {
+   "name": "页面标注「AI 生成」和「来源：用户 Grok 对话，未独立核验」",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "全部图片加载成功",
+   "ok": true,
+   "detail": "20 张"
+  },
+  {
+   "name": "axe（WCAG 2.1 AA）0 项违规",
+   "ok": true,
+   "detail": "通过 33 条规则"
+  },
+  {
+   "name": "没有 JS 报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "不请求外部资源",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "没有 4xx/5xx",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "手机宽 390px 无横向溢出",
+   "ok": true,
+   "detail": "0px"
+  }
+ ]
+}
